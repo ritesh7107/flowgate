@@ -4,7 +4,7 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import Settings, get_settings
-from app.routers import health
+from app.routers import chat, health
 from app.schemas.health import RootResponse
 
 
@@ -27,6 +27,7 @@ def create_app() -> FastAPI:
     )
 
     application.include_router(health.router)
+    application.include_router(chat.router, prefix=settings.api_v1_prefix)
 
     @application.get("/", response_model=RootResponse, tags=["root"])
     def root(app_settings: Settings = Depends(get_settings)) -> RootResponse:
